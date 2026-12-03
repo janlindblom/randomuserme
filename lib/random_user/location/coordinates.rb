@@ -2,6 +2,7 @@
 
 class RandomUser
   class Location
+    # A coordinates object for a RandomUser::Location object.
     class Coordinates
       # @return [Float] the latitude
       attr_accessor :latitude

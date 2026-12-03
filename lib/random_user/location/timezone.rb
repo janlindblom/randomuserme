@@ -2,6 +2,7 @@
 
 class RandomUser
   class Location
+    # A timezone object for a RandomUser::Location object.
     class Timezone
       attr_accessor :offset, :description
 

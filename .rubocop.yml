@@ -1,8 +1,9 @@
-require: rubocop-rake
+plugins: rubocop-rake
 
 AllCops:
   SuggestExtensions: false
   NewCops: enable
+  TargetRubyVersion: 2.7
 
 Gemspec/DeprecatedAttributeAssignment: # new in 1.30
   Enabled: true

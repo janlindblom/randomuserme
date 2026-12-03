@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class RandomUser
+  # A name object for a RandomUser object.
   class Name
     attr_accessor :title, :first, :last
 
