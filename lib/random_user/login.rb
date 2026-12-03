@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class RandomUser
+  # A login object for a RandomUser object.
   class Login
     attr_accessor :uuid, :username, :password, :salt, :md5, :sha1, :sha256
 

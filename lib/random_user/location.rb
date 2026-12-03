@@ -5,6 +5,7 @@ require 'random_user/location/street'
 require 'random_user/location/timezone'
 
 class RandomUser
+  # A location object for a RandomUser object.
   class Location
     attr_accessor :street, :city, :state, :zip, :postcode, :coordinates, :timezone
 

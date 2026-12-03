@@ -21,19 +21,8 @@ class RandomUser
   # @return true or false
   def ==(other)
     return false unless other.is_a?(self.class)
-    unless (gender == other.gender) && (email == other.email) && (phone == other.phone) && (cell == other.cell) &&
-           (nat == other.nat)
-      return false
-    end
-    return false unless name == other.name
-    return false unless location == other.location
-    return false unless login == other.login
-    return false unless picture == other.picture
 
-    # return false unless (self.dob == other.dob)
-    # return false unless (self.registered == other.registered)
-    # return false unless (self.id == other.id)
-    true
+    simple_attributes_match?(other) && nested_attributes_match?(other)
   end
 
   def eql?(other)
@@ -47,18 +36,40 @@ class RandomUser
   # @return [RandomUser] a RandomUser object
   def self.from_json(json_data)
     u = RandomUser.new
-    u.gender = json_data['gender']
-    u.name = RandomUser::Name.from_json(json_data['name'])
-    u.location = RandomUser::Location.from_json(json_data['location'])
-    u.email = json_data['email']
-    u.login = RandomUser::Login.from_json(json_data['login'])
-    u.phone = json_data['phone']
-    u.cell = json_data['cell']
-    u.dob = DateTime.parse(json_data['dob']['date'])
-    u.registered = DateTime.parse(json_data['registered']['date'])
-    u.id = json_data['id']
-    u.nat = json_data['nat']
-    u.picture = RandomUser::Picture.from_json(json_data['picture'])
+    u.update_from_json(json_data)
     u
+  end
+
+  # Populate this object from JSON data returned from the randomuser.me API.
+  #
+  # @param json_data [Hash] parsed JSON data
+  # @return [RandomUser] this object
+  def update_from_json(json_data)
+    self.name = RandomUser::Name.from_json(json_data['name'])
+    self.location = RandomUser::Location.from_json(json_data['location'])
+    self.login = RandomUser::Login.from_json(json_data['login'])
+    self.picture = RandomUser::Picture.from_json(json_data['picture'])
+    assign_simple_attributes(json_data)
+  end
+
+  private
+
+  def simple_attributes_match?(other)
+    %w[gender email phone cell nat].all? do |key|
+      send(key) == other.send(key)
+    end
+  end
+
+  def nested_attributes_match?(other)
+    pairs = [[name, other.name], [location, other.location], [login, other.login], [picture, other.picture]]
+    pairs.all? { |a, b| a == b }
+  end
+
+  def assign_simple_attributes(json_data)
+    %w[gender email phone cell id nat].each do |key|
+      send("#{key}=", json_data[key])
+    end
+    self.dob = DateTime.parse(json_data['dob']['date'])
+    self.registered = DateTime.parse(json_data['registered']['date'])
   end
 end

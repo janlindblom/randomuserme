@@ -2,6 +2,7 @@
 
 class RandomUser
   class Location
+    # A street object for a RandomUser::Location object.
     class Street
       attr_accessor :number, :name
 
